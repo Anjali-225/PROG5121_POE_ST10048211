@@ -1,0 +1,22 @@
+// CODE ATTRIBUTION - ST10048211:
+
+// The idea of the checkPasswordComplexity() comes from DelftStack
+// https://www.delftstack.com/howto/java/password-checker-java/
+// Created: January-20, 2022 | Updated: March-29, 2022
+
+// For all the tests below, idea from Stack Overflow
+// https://stackoverflow.com/questions/40278040/junit-test-if-else-case
+// Author Name: developer
+// Author Link: https://stackoverflow.com/users/4385895/developer
+
+// Used This playlist to setup Github and the Unit Tests
+// https://www.youtube.com/watch?v=1Pa15vDWG-8&list=PL480DYS-b_kfHSYf2yzLgto_mwDr_U-Q6&index=8
+
+
+// Captilize the first letter of a string:
+// https://stackoverflow.com/questions/3904579/how-to-capitalize-the-first-letter-of-a-string-in-java
+// Author Name: jorgesys
+// Author Link: https://stackoverflow.com/users/250260/jorgesys
+
+// Java Programming Textbook - Ninth Edition
+// Author: Joyce Farrell
