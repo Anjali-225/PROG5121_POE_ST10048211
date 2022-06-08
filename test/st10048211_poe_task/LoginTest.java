@@ -3,8 +3,9 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package st10048211_poe_task_1;
+package st10048211_poe_task;
 
+import st10048211_poe_task.Login;
 import org.junit.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -18,7 +19,7 @@ import static org.junit.jupiter.api.Assertions.*;
  * https://stackoverflow.com/users/4385895/developer
  * 
  */
-
+// -------------------------------------POE TASK 1 TESTING------------------------------------------------------------
 public class LoginTest {
 
     // Instantiating the Login class. Called it login

@@ -3,7 +3,7 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package st10048211_poe_task_1;
+package st10048211_poe_task;
 
 /**
  *
@@ -14,7 +14,7 @@ package st10048211_poe_task_1;
  * // https://www.youtube.com/watch?v=1Pa15vDWG-8&list=PL480DYS-b_kfHSYf2yzLgto_mwDr_U-Q6&index=8
  *
  */
-
+// -------------------------------------POE TASK 1------------------------------------------------------------
 public class Login {
     /* 
         This method checkUserName(),with 1 parameter, ensures that any username contains an underscore(_)
