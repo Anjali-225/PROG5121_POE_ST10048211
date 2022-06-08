@@ -31,7 +31,7 @@ jobs:
      # Compiles classes to test 
       - name: compile classes
         working-directory: ./src
-        run: javac -cp "../testresources/junit-platform-console-standalone-1.8.2.jar"  ./st10048211_poe_task_1/Login.java   "../test/st10048211_poe_task_1/LoginTest.java" 
+        run: javac -cp "../testresources/junit-platform-console-standalone-1.6.0.jar"  ./st10048211_poe_task_1/Login.java   "../../test/st10048211_poe_task_1/LoginTest.java" 
 
     # list contents of src to verify that classess compiled 
       - name: List contents of src directory after compile
@@ -41,7 +41,7 @@ jobs:
         
        # copy compiled classes to test directory 
       - name : copy compiled classes to testresources directory 
-        working-directory: ./src/st10048211_poe_task_1
+        working-directory: ./src
         run: cp -t  "../../test/st10048211_poe_task_1" LoginTest.class
         
         #copy compiled tests 
