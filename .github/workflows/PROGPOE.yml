@@ -30,32 +30,31 @@ jobs:
         run: ls
      # Compiles classes to test 
       - name: compile classes
-        working-directory: ./src
-        run: javac -cp "../testresources/junit-platform-console-standalone-1.6.0.jar"  ./st10048211_poe_task_1/Login.java   "../test/st10048211_poe_task_1/LoginTest.java" 
+        working-directory: ./src/st10048211_poe_task
+        run: javac -cp "../testresources/junit-platform-console-standalone-1.8.2.jar"  Login.java Task.java   "../../test/st10048211_poe_task/LoginTest.java" "../../test/st10048211_poe_task/TaskTest.java" 
 
     # list contents of src to verify that classess compiled 
       - name: List contents of src directory after compile
-        working-directory: ./src/st10048211_poe_task_1
+        working-directory: ./src/st10048211_poe_task
         run: ls
-        
         
        # copy compiled classes to test directory 
       - name : copy compiled classes to testresources directory 
-        working-directory: ./src
-        run: cp -t  "../test/st10048211_poe_task_1" LoginTest.class
+        working-directory: ./src/st10048211_poe_task
+        run: cp -t  "../../test/st10048211_poe_task" Login.class Task.class
         
         #copy compiled tests 
       - name : copy compiled Test classes to testresources directory 
-        working-directory: ./test/st10048211_poe_task_1
-        run: cp -t  "../../testresources/" LoginTest.class 
+        working-directory: ./test/st10048211_poe_task
+        run: cp -t  "../../testresources/" LoginTest.class TaskTest.class
         
         # list contents or directory
       - name: List contents test package
-        working-directory: ./test/st10048211_poe_task_1
+        working-directory: ./test/st10048211_poe_task
         run: ls
         
         #run tests and output report 
       - name: run tests and create report 
         working-directory: ./test
-        run: java  "../testresources/junit-platform-suite-commons-1.8.2.jar:../testresources/junit-platform-suite-api-1.8.2.jar:../testresources/junit-platform-suite-engine-1.8.2:../testresources/juniorg.junit.platform.console.ConsoleLauncher " -cp "./st10048211_poe_task_1" --select-class TaskTest  --reports-dir ="reports"
+        run: java  "../testresources/junit-platform-suite-commons-1.8.2.jar:../testresources/junit-platform-suite-api-1.8.2.jar:../testresources/junit-platform-suite-engine-1.8.2:../testresources/juniorg.junit.platform.console.ConsoleLauncher " -cp "./st10048211_poe_task" --select-class TaskTest  --reports-dir ="reports"
 
