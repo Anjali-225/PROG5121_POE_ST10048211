@@ -30,8 +30,8 @@ jobs:
         run: ls
      # Compiles classes to test 
       - name: compile classes
-        working-directory: ./src/st10048211_poe_task
-        run: javac -cp "../testresources/junit-platform-console-standalone-1.6.0.jar"  Login.java Task.java   "../../test/st10048211_poe_task/LoginTest.java" "../../test/st10048211_poe_task/TaskTest.java" 
+        working-directory: ./src
+        run: javac -cp "../testresources/junit-platform-console-standalone-1.6.0.jar"  ./st10048211_poe_task/Login.java ./st10048211_poe_task/Task.java   "../test/st10048211_poe_task/LoginTest.java" "../test/st10048211_poe_task/TaskTest.java" 
 
     # list contents of src to verify that classess compiled 
       - name: List contents of src directory after compile
