@@ -53,8 +53,12 @@ jobs:
         working-directory: ./test/st10048211_poe_task
         run: ls
         
-        #run tests and output report 
+        #run tests and output report - Task
       - name: run tests and create report 
         working-directory: ./test
-        run: java  "../testresources/junit-platform-console-standalone-1.6.0.jar:../testresources/junit-platform-console-standalone-1.6.0.jar:../testresources/junit-platform-console-standalone-1.6.0.jar:../testresources/juniorg.junit.platform.console.ConsoleLauncher " -cp "./st10048211_poe_task" --select-class TaskTest  --reports-dir ="reports"
-
+        run: java  "../testresources/junit-platform-console-standalone-1.6.0.jar:../testresources/juniorg.junit.platform.console.ConsoleLauncher " -cp "./st10048211_poe_task" --select-class TaskTest  --reports-dir ="reports"
+        
+        #run tests and output report - Login
+      - name: run tests and create report 
+        working-directory: ./test
+        run: java  "../testresources/junit-platform-console-standalone-1.6.0.jar:../testresources/juniorg.junit.platform.console.ConsoleLauncher " -cp "./st10048211_poe_task" --select-class LoginTest  --reports-dir ="reports"
