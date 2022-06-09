@@ -7,10 +7,8 @@ package st10048211_poe_task; // TaskTest
 
 import java.io.InputStream;
 import st10048211_poe_task.Task;
-import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import org.junit.Test;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  *
@@ -83,14 +81,14 @@ public class TaskTest {
     public void testcreateTaskID() {
         String taskID = "AD:1:BYN";
 
-        String taskName = "Create Add Task Feature";
+        String taskName = "Add Task Feature";
         String developerDetails = "Robyn Harrison";
         int taskNumber = 1;
 
         String generatedTaskID = task.createTaskID(taskName, taskNumber, developerDetails);
 
-        if (taskID.equals(generatedTaskID)) {
-            assertEquals(taskName, generatedTaskID);
+        if (generatedTaskID.equals(taskID)) {
+            assertEquals(taskID, generatedTaskID);
             System.out.println("createTaskID() method works as expected!");
         }
 
