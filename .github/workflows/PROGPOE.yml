@@ -31,7 +31,7 @@ jobs:
      # Compiles classes to test 
       - name: compile classes
         working-directory: ./src
-        run: javac -cp "../test/junit-platform-console-standalone-1.6.0.jar"  ./st10048211_poe_task/Login.java ./st10048211_poe_task/Task.java .st10048211_poe_task/TaskAndReport_P3.java   "../test/st10048211_poe_task/LoginTest.java" "../test/st10048211_poe_task/TaskTest.java"  "../test/st10048211_poe_task/TaskAndReport_P3Test.java" 
+        run: javac -cp "../test/junit-platform-console-standalone-1.6.0.jar"  ./st10048211_poe_task/Login.java ./st10048211_poe_task/Task.java ./st10048211_poe_task/TaskAndReport_P3.java   "../test/st10048211_poe_task/LoginTest.java" "../test/st10048211_poe_task/TaskTest.java"  "../test/st10048211_poe_task/TaskAndReport_P3Test.java" 
 
     # list contents of src to verify that classess compiled 
       - name: List contents of src directory after compile
