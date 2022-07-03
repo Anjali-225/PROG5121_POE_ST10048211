@@ -19,11 +19,25 @@
 // Author Link: https://stackoverflow.com/users/250260/jorgesys
 
 // Java Programming Textbook - Ninth Edition
+// Chapter 1-8
 // Author: Joyce Farrell
 
 // Task Status, through showOptionDialog in JOptionPane with 3 options(button) ("To Do",  "Done" "Doing")
 // CODE ATTRIBUTION:
 // showConfirmDialog with different array types
-//https://mkyong.com/swing/java-swing-joptionpane-showoptiondialog-example/
+// https://mkyong.com/swing/java-swing-joptionpane-showoptiondialog-example/
 // Author Name: Marilena
 // Author Link:https://mkyong.com/author/marilena/ 
+
+// For help using parallel arrays
+// https://www.geeksforgeeks.org/parallel-array/
+// Updated: 22 Jun, 2021
+
+// Finding the maximum value in the array
+// https://www.delftstack.com/howto/java/java-find-max-in-array/
+// Created: 31 May, 2021
+
+// How to remove a element at specific index in an array
+// https://www.geeksforgeeks.org/remove-an-element-at-specific-index-from-an-array-in-java/
+// Updated: 21 Oct, 2021
+

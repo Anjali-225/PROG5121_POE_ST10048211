@@ -85,13 +85,19 @@ public class ST10048211_POE_TASK {
         
 // -------------------------------------END OF POE TASK 1-----------------------------------------------------
 
-// -------------------------------------POE TASK 2------------------------------------------------------------
+// -------------------------------------POE TASK 2 & POE Task 3-----------------------------------------------
          
-         // Instantiating the Task class. Called it task
-        Task task = new Task();
+// Methods now will be coming out of the TaskAndReport_P3 class For Part 3
+// PART 2 CODE WILL BE COMMENTED LIKE THIS //** 'text' 
+        //**// Instantiating the Task class. Called it task
+        //** Task task = new Task(); 
+        
+        // Instantiating the TaskAndReport_P3 Class for Part 3
+        TaskAndReport_P3 taskAndReport_P3 = new TaskAndReport_P3();
         
         // Display a welcome message once the user is logged in
-        JOptionPane.showMessageDialog(null, "Hello "+ firstName_register + "\nWelcome to EasyKanban","Welcome", JOptionPane.INFORMATION_MESSAGE);
+        String registeredFirstName = firstName_register.substring(0,1).toUpperCase() + firstName_register.substring(1).toLowerCase();
+        JOptionPane.showMessageDialog(null, "Hello "+ registeredFirstName + "\nWelcome to EasyKanban","Welcome", JOptionPane.INFORMATION_MESSAGE);
         
         // declare a variable to store the user input from the OptionSelectionMenu()
         int optionSelection;
@@ -99,23 +105,26 @@ public class ST10048211_POE_TASK {
         
         // In order for the application to continue running until the user wants to quit (select option 3), I used a while loop
         while (optionSelection != 3) {
-            // If option 1 is selected then TaskDetails() method from class Task is called
+            // If Option 1 is selected then TaskDetails() method from class Task is called
             // Once its done the Option menu is displayed, for the next option 
-            // If Option 2 is selected the Message is displayed That the feature unavailable and its coming soon
+            // If Option 2 is selected then ShowReportsMenu() method from class Task is Called 
+            // - Note--This was the option whose feature was coming soon in TASK 2!
             // the Option menu is displayed once again, for the next option 
             // If the user did not select between 1,2 and 3, a error message is diplayed saying invalid 
             // the Option menu is displayed once again, to put a correct option
             // Once the user selects 3 the program will quit and a goodbye message will be displayed
             
             if (optionSelection == 1) {
-                task.TaskDetails();
-                optionSelection = OptionSelectionMenu();
+                //** task.TaskDetails();
+                taskAndReport_P3.TaskDetails();
+                optionSelection = OptionSelectionMenu(); //Option 1 Menu
             } else if (optionSelection == 2) {
-                JOptionPane.showMessageDialog(null, "Coming soon!\nThis feature is under development!","Coming Soon", JOptionPane.INFORMATION_MESSAGE);
-                optionSelection = OptionSelectionMenu();
+                //**JOptionPane.showMessageDialog(null, "Coming soon!\nThis feature is under development!","Coming Soon", JOptionPane.INFORMATION_MESSAGE);
+                taskAndReport_P3.ShowReportMenu();
+                optionSelection = OptionSelectionMenu(); //Option 1 Menu
             } else if ((optionSelection != 1) || (optionSelection != 2) || (optionSelection != 3)) {
                 JOptionPane.showMessageDialog(null, "Please select a valid option!","ERROR",  JOptionPane.ERROR_MESSAGE);
-                optionSelection = OptionSelectionMenu();
+                optionSelection = OptionSelectionMenu(); //Option 1 Menu
             }
         }
         
@@ -127,7 +136,7 @@ public class ST10048211_POE_TASK {
     /* 
         This method OptionSelectionMenu(), shows the option menu and captures the user input which is a String, converts it to int and returns it
      */
-    public static int OptionSelectionMenu() {
+    public static int OptionSelectionMenu() { //Option 1 Menu
         String strOptionSelection = JOptionPane.showInputDialog(null, "Select an option from the menu below:\n"
                 + "1. Add Tasks\n"
                 + "2. Show Report\n"
@@ -138,5 +147,5 @@ public class ST10048211_POE_TASK {
         return optionSelection;
 
     }
-// -------------------------------------END OF POE TASK 2-----------------------------------------------------    
+// -------------------------------------END OF POE TASK 2 & POE Task 3-----------------------------------------------------    
 } // class
