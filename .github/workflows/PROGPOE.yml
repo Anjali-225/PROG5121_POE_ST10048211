@@ -31,7 +31,7 @@ jobs:
      # Compiles classes to test 
       - name: compile classes
         working-directory: ./src
-        run: javac -cp "../test/junit-platform-console-standalone-1.6.0.jar"  ./st10048211_poe_task/Login.java ./st10048211_poe_task/Task.java   "../test/st10048211_poe_task/LoginTest.java" "../test/st10048211_poe_task/TaskTest.java" 
+        run: javac -cp "../test/junit-platform-console-standalone-1.6.0.jar"  ./st10048211_poe_task/Login.java ./st10048211_poe_task/Task.java .st10048211_poe_task/TaskAndReport_P3.java   "../test/st10048211_poe_task/LoginTest.java" "../test/st10048211_poe_task/TaskTest.java"  "../test/st10048211_poe_task/TaskAndReport_P3Test.java" 
 
     # list contents of src to verify that classess compiled 
       - name: List contents of src directory after compile
@@ -41,28 +41,35 @@ jobs:
        # copy compiled classes to test directory 
       - name : copy compiled classes to testresources directory 
         working-directory: ./src/st10048211_poe_task
-        run: cp -t  "../../test/st10048211_poe_task" Login.class Task.class
+        run: cp -t  "../../test/st10048211_poe_task" Login.class Task.class TaskAndReport_P3.java
         
         #copy compiled tests 
       - name : copy compiled Test classes to testresources directory 
         working-directory: ./test/st10048211_poe_task
-        run: cp -t  "../../test/" LoginTest.class TaskTest.class
+        run: cp -t  "../../test/" LoginTest.class TaskTest.class TaskAndReport_P3Test.class
         
         # list contents or directory
       - name: List contents test package
         working-directory: ./test/st10048211_poe_task
         run: ls
         
-        #run Login CLass tets and output report
+        #run Login Class test and output report
       - name: run Login Class tests and create report
         working-directory: ./test
         run: |
           ls
           java -jar "../test/junit-platform-console-standalone-1.6.0.jar" -cp "." --select-class st10048211_poe_task.LoginTest 
             
-        #run Login CLass tets and output report
+        #run Task Class test and output report
       - name: run Task Class tests and create report
         working-directory: ./test
         run: |
           ls
           java -jar "../test/junit-platform-console-standalone-1.6.0.jar" -cp "." --select-class st10048211_poe_task.TaskTest 
+          
+        #run TaskAndReport_P3 Class test and output report
+      - name: run TaskAndReport_P3 Class tests and create report
+        working-directory: ./test
+        run: |
+          ls
+          java -jar "../test/junit-platform-console-standalone-1.6.0.jar" -cp "." --select-class st10048211_poe_task.TaskAndReport_P3Test 
