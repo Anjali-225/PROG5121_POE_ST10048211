@@ -41,7 +41,7 @@ jobs:
        # copy compiled classes to test directory 
       - name : copy compiled classes to testresources directory 
         working-directory: ./src/st10048211_poe_task
-        run: cp -t  "../../test/st10048211_poe_task" Login.class Task.class TaskAndReport_P3.java
+        run: cp -t  "../../test/st10048211_poe_task" Login.class Task.class TaskAndReport_P3.class
         
         #copy compiled tests 
       - name : copy compiled Test classes to testresources directory 
