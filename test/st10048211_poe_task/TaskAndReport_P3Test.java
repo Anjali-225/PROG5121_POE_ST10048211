@@ -6,7 +6,7 @@
 package st10048211_poe_task;
 
 import org.junit.Test;
-import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  *
