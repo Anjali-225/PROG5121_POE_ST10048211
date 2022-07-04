@@ -260,15 +260,18 @@ public class TaskAndReport_P3 {
                 option2Selection = Option2Prompt();
             } else if (option2Selection == 4) {
                 String task = JOptionPane.showInputDialog(null, "Enter Task Name: ");
-                JOptionPane.showMessageDialog(null, searchByTaskName(task), "Search Result Task", JOptionPane.INFORMATION_MESSAGE);
+                JOptionPane.showMessageDialog(null, searchByTaskName(task,ArrTaskName, ArrTaskDescription, ArrDeveloperDetails, ArrTaskID, ArrTaskStatus, ArrTaskDuration),
+                        "Search Result Task", JOptionPane.INFORMATION_MESSAGE);
                 option2Selection = Option2Prompt();
             } else if (option2Selection == 5) {
                 String developerDetails = JOptionPane.showInputDialog(null, "Enter the developers first name and last name: ");
-                JOptionPane.showMessageDialog(null, searchDevelopersTasks(developerDetails), "Search Result Developer", JOptionPane.INFORMATION_MESSAGE);
+                JOptionPane.showMessageDialog(null, searchDevelopersTasks(developerDetails,ArrTaskName, ArrTaskDescription, ArrDeveloperDetails, ArrTaskID, ArrTaskStatus, ArrTaskDuration), 
+                        "Search Result Developer", JOptionPane.INFORMATION_MESSAGE);
                 option2Selection = Option2Prompt();
             } else if (option2Selection == 6) {
                 String taskToRemove = JOptionPane.showInputDialog(null, "Enter Name of Task, to delete");
-                JOptionPane.showMessageDialog(null, deleteTask(taskToRemove), "Delete", JOptionPane.INFORMATION_MESSAGE);
+                JOptionPane.showMessageDialog(null, deleteTask(taskToRemove,ArrTaskName, ArrTaskDescription, ArrDeveloperDetails, ArrTaskID, ArrTaskStatus, ArrTaskDuration),
+                        "Delete", JOptionPane.INFORMATION_MESSAGE);
                 option2Selection = Option2Prompt();
             } else if ((option2Selection != 1) || (option2Selection != 2) || (option2Selection != 3)
                     || (option2Selection != 4) || (option2Selection != 5) || (option2Selection != 6)
@@ -377,28 +380,29 @@ public class TaskAndReport_P3 {
         This method searchByTaskName will Search for a task with Task Name, display the Task Name, Developer Details and Task Status
         It has 1 parameter, which is used to capture the task name the user enters in the ShowReportMenu() method, that the users wants to search by
      */
-    public static String searchByTaskName(String pTaskName) {
-        // Declared and initialized variables to use in the method  
+    public static String searchByTaskName(String pTaskName, String[] pArrTaskName, String[] pArrTaskDescription, String[] pArrDeveloperDetails, String[] pArrTaskID, String[] pArrTaskStatus, int[] pArrTaskDuration) {
+        // Declared and initialized variables to use in the method 
         String outputString = "";
         String NotFound = "Task Not Found!";
-
         // If the array is empty or the index is not in array range show and message box stating there is no available tasks
-        if (ArrTaskName == null || ArrTaskName.length == 0) {
-            outputString = "No Tasks Available! Please Add Tasks!!";
+        if (pArrTaskName == null || pArrTaskName.length == 0) {
+            outputString = "No Tasks! Array is empty!!";
         } else { // else it will search the arrays and display the relevant information if found
             int foundIndex = 0;
             boolean found = false;
             String stringFound = "";
 
-            for (int i = 0; i < ArrTaskName.length; ++i) {
-                if (pTaskName.equalsIgnoreCase(ArrTaskName[i])) {
+            for (int i = 0; i < pArrTaskName.length; ++i) {
+                if (pTaskName.equalsIgnoreCase(pArrTaskName[i])) {
                     found = true;
                     foundIndex = i;
-                    for (int j = 0; j < ArrTaskName.length; j++) {
+                    for (int j = 0; j < pArrTaskName.length; j++) {
+
+                        // if the index is
                         if (j == foundIndex) {
-                            stringFound = stringFound + ("Details for " + ArrTaskName[j] + "\n")
-                                    + ("Developers: " + ArrDeveloperDetails[j] + "\n")
-                                    + ("Status: " + ArrTaskStatus[j] + "\n");
+                            stringFound = stringFound + ("Details for " + pArrTaskName[j] + "\n")
+                                    + ("Developers: " + pArrDeveloperDetails[j] + "\n")
+                                    + ("Status: " + pArrTaskStatus[j] + "\n");
                         }
                     }
                     outputString = stringFound;
@@ -414,27 +418,28 @@ public class TaskAndReport_P3 {
        This method searchDevelopersTasks will search for all the tasks assigned to a developer and display the Developer Details, Task Name and Task Status
        It has 1 parameter, which is used to capture the developers details the user enters in the ShowReportMenu() method, that the users wants to search by
      */
-    public static String searchDevelopersTasks(String pDevDetails) {
+    public static String searchDevelopersTasks(String pDevDetails, String[] pArrTaskName, String[] pArrTaskDescription, String[] pArrDeveloperDetails, String[] pArrTaskID, String[] pArrTaskStatus, int[] pArrTaskDuration) {
         // Declared and initialized variables to use in the method  
         String outputString = "";
         String NotFound = "Developer Not Found!";
-
         // If the array is empty or the index is not in array range show and message box stating there is no available tasks
-        if (ArrDeveloperDetails == null || ArrDeveloperDetails.length == 0) {
-            outputString = "No Tasks Available! Please Add Tasks!!";
+        if (pArrDeveloperDetails == null || pArrDeveloperDetails.length == 0) {
+            JOptionPane.showMessageDialog(null, "No Tasks! Array is empty!!");
         } else { // else it will search the arrays and display the relevant information if found
             int foundIndex = 0;
             boolean found = false;
             String devTaskDetails = "";
-            for (int i = 0; i < ArrDeveloperDetails.length; ++i) {
-                if (pDevDetails.equalsIgnoreCase(ArrDeveloperDetails[i])) {
+
+            for (int i = 0; i < pArrDeveloperDetails.length; ++i) {
+                if (pDevDetails.equalsIgnoreCase(pArrDeveloperDetails[i])) {
                     found = true;
                     foundIndex = i;
-                    for (int j = 0; j < ArrDeveloperDetails.length; j++) {
+                    for (int j = 0; j < pArrDeveloperDetails.length; j++) {
+                        // if the index is
                         if (j == foundIndex) {
-                            devTaskDetails = devTaskDetails + ("Tasks By: " + ArrDeveloperDetails[j] + "\n")
-                                    + ("Task Name: " + ArrTaskName[j] + "\n")
-                                    + ("Task Status: " + ArrTaskStatus[j] + "\n");
+                            devTaskDetails = devTaskDetails + ("Tasks By: " + pArrDeveloperDetails[j] + "\n")
+                                    + ("Task Name: " + pArrTaskName[j] + "\n")
+                                    + ("Task Status: " + pArrTaskStatus[j] + "\n");
                         }
                     }
                     outputString = devTaskDetails;
@@ -450,36 +455,35 @@ public class TaskAndReport_P3 {
         This method deleteTask will Delete a task using the task name which is prompted in the ShowReportMenu()
         It has 1 parameter, which is used to capture the task name the user enters in the ShowReportMenu() method, that the user wanted to delete
      */
-    public static String deleteTask(String taskNameToDelete) {
-        // Declared and initialized variables to use in the method  
+    public static String deleteTask(String taskNameToDelete, String[] pArrTaskName, String[] pArrTaskDescription, String[] pArrDeveloperDetails, String[] pArrTaskID, String[] pArrTaskStatus, int[] pArrTaskDuration) {
+        // Declared and initialized variables to use in the method 
         String outputString = "";
-
         // If the array is empty or the index is not in array range show and message box stating there is no available tasks
-        if (ArrTaskName == null || ArrTaskName.length == 0) {
-            outputString = "No Tasks Available! Please Add Tasks!!";
+        if (pArrTaskName == null || pArrTaskName.length == 0) {
+            outputString = "No Tasks! Array is empty!!";
         } else { // else it will search the arrays and display the relevant information if found
             boolean found = false;
             int removeIndex = 0;
             String taskName = "";
 
-            for (int j = 0; j < ArrTaskName.length; ++j) {
-                if (taskNameToDelete.equalsIgnoreCase(ArrTaskName[j])) {
+            for (int j = 0; j < pArrTaskName.length; ++j) {
+                if (taskNameToDelete.equalsIgnoreCase(pArrTaskName[j])) {
                     found = true;
                     removeIndex = j;
-                    taskName = ArrTaskName[j];
+                    taskName = pArrTaskName[j];
                 }
             }
             if (found) {
                 // Create another array of size one less
-                String[] taskNameArr = new String[ArrTaskName.length - 1];
-                String[] taskDescriptionArr = new String[ArrTaskDescription.length - 1];
-                String[] developerDetailsArr = new String[ArrDeveloperDetails.length - 1];
-                String[] taskIDArr = new String[ArrTaskID.length - 1];
-                String[] taskStatusArr = new String[ArrTaskStatus.length - 1];
-                int[] taskDurationArr = new int[ArrTaskDuration.length - 1];
+                String[] taskNameArr = new String[pArrTaskName.length - 1];
+                String[] taskDescriptionArr = new String[pArrTaskDescription.length - 1];
+                String[] developerDetailsArr = new String[pArrDeveloperDetails.length - 1];
+                String[] taskIDArr = new String[pArrTaskID.length - 1];
+                String[] taskStatusArr = new String[pArrTaskStatus.length - 1];
+                int[] taskDurationArr = new int[pArrTaskDuration.length - 1];
 
                 // Copy the elements except the index from original array to the other array
-                for (int i = 0, j = 0; i < ArrTaskName.length; i++) {
+                for (int i = 0, j = 0; i < pArrTaskName.length; i++) {
 
                     // if the index is the removal element index
                     if (i == removeIndex) {
@@ -487,12 +491,12 @@ public class TaskAndReport_P3 {
                     }
                     // if the index is not the removal element index
 
-                    taskNameArr[j] = ArrTaskName[i];
-                    taskDescriptionArr[j] = ArrTaskDescription[i];
-                    developerDetailsArr[j] = ArrDeveloperDetails[i];
-                    taskIDArr[j] = ArrTaskID[i];
-                    taskStatusArr[j] = ArrTaskStatus[i];
-                    taskDurationArr[j] = ArrTaskDuration[i];
+                    taskNameArr[j] = pArrTaskName[i];
+                    taskDescriptionArr[j] = pArrTaskDescription[i];
+                    developerDetailsArr[j] = pArrDeveloperDetails[i];
+                    taskIDArr[j] = pArrTaskID[i];
+                    taskStatusArr[j] = pArrTaskStatus[i];
+                    taskDurationArr[j] = pArrTaskDuration[i];
 
                     j++;
                 }
@@ -503,9 +507,7 @@ public class TaskAndReport_P3 {
                 ArrTaskStatus = taskStatusArr;
                 ArrTaskDuration = taskDurationArr;
 
-                // Print the resultant array
-                outputString = "Entry '" + taskName + "' has been successfully deleted!";
-
+                outputString = "Entry " + taskName + " has been successfully deleted!";
             } else {
                 outputString = "Task not Found";
             }

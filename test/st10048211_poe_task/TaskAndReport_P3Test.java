@@ -55,7 +55,7 @@ public class TaskAndReport_P3Test {
      * Test of displayLongestTask method, of class TaskAndReport_P3. 
      * Uses assertEquals() method
      */
-    @Test
+   @Test
     public void testLongestTaskDuration() {
         String expectedOutput = "";
         String result = taskAndReport_P3.displayLongestTask(ArrTaskDuration, ArrTaskName, ArrDeveloperDetails);
@@ -67,8 +67,8 @@ public class TaskAndReport_P3Test {
         if (result.equals(expectedOutput)) {
             assertEquals(expectedOutput, result);
             System.out.println("Glenda Oberholzer, 11");
-        }
 
+        }
     }
 
     /**
@@ -80,7 +80,7 @@ public class TaskAndReport_P3Test {
         String expectedOutput = "";
         String taskSearchData = "Create Login";
 
-        String result = taskAndReport_P3.searchByTaskName(taskSearchData);
+        String result = taskAndReport_P3.searchByTaskName(taskSearchData, ArrTaskName, ArrTaskDescription, ArrDeveloperDetails, ArrTaskID, ArrTaskStatus, ArrTaskDuration);
 
         expectedOutput = expectedOutput + ("Details for " + "Create Login" + "\n")
                 + ("Developers: " + "Mike Smith" + "\n")
@@ -93,7 +93,6 @@ public class TaskAndReport_P3Test {
         } else {
             System.out.println("\nError, Task Not Found!");
         }
-
     }
 
     /**
@@ -106,7 +105,7 @@ public class TaskAndReport_P3Test {
         String expectedOutput = "";
         String taskSearchData = "Samantha Paulson";
 
-        String result = taskAndReport_P3.searchDevelopersTasks(taskSearchData);
+        String result = taskAndReport_P3.searchDevelopersTasks(taskSearchData,ArrTaskName, ArrTaskDescription, ArrDeveloperDetails, ArrTaskID, ArrTaskStatus, ArrTaskDuration);
 
         expectedOutput = expectedOutput + ("Tasks By: " + "Samantha Paulson" + "\n")
                 + ("Task Name: " + "Create Reports" + "\n")
@@ -114,7 +113,8 @@ public class TaskAndReport_P3Test {
 
         if (result.equals(expectedOutput)) {
             assertEquals(expectedOutput, result);
-            System.out.println("\nCreate Reports");
+            System.out.println("Create Reports");
+
         } else {
             System.out.println("\nError, Developer Not Found!");
         }
@@ -124,18 +124,19 @@ public class TaskAndReport_P3Test {
      * Test of deleteTask method, of class TaskAndReport_P3. 
      * Uses assertEquals() method
      */
-    @Test
+      @Test
     public void testDeleteTask() {
         String expectedOutput = "";
         String taskSearchData = "Create Reports";
 
-        String result = taskAndReport_P3.deleteTask(taskSearchData);
+        String result = taskAndReport_P3.deleteTask(taskSearchData,ArrTaskName, ArrTaskDescription, ArrDeveloperDetails, ArrTaskID, ArrTaskStatus, ArrTaskDuration);
 
-        expectedOutput = expectedOutput + "Entry '" + "Create Reports" + "' has been successfully deleted!";
+        expectedOutput = "Entry " + taskSearchData + " has been successfully deleted!";
 
         if (result.equals(expectedOutput)) {
             assertEquals(expectedOutput, result);
-            System.out.println("Entry \"Create Reports\" has been successfully deleted!");
+            System.out.println("Entry Create Reports has been successfully deleted!");
+
         } else {
             System.out.println("Error, Entry Not Found");
         }
@@ -145,14 +146,16 @@ public class TaskAndReport_P3Test {
      * Test of displayFullReport method, of class TaskAndReport_P3. 
      * Uses assertEquals() method
      */
-    @Test
+   @Test
     public void testDisplayReport() {
         String expectedOutput = "";
         String taskList = "";
+        int localTotalTaskDuration = 0;
 
         String result = taskAndReport_P3.displayFullReport(ArrTaskName, ArrTaskDescription, ArrDeveloperDetails, ArrTaskID, ArrTaskStatus, ArrTaskDuration);
 
         for (int j = 0; j < ArrTaskName.length; j++) {
+            localTotalTaskDuration += ArrTaskDuration[j];
             taskList = taskList
                     + ("\nTask Number: " + (j + 1))
                     + ("\nTask Name: " + ArrTaskName[j])
@@ -162,11 +165,12 @@ public class TaskAndReport_P3Test {
                     + ("\nTask ID: " + ArrTaskID[j])
                     + ("\nTask Description: " + ArrTaskDescription[j] + "\n");
         }
-        expectedOutput = "Full Details of all Tasks Captured: " + taskList;
+        expectedOutput = "Full Details of all Tasks Captured: " + taskList + "\nTotal Task Duration: " + localTotalTaskDuration + " hours";
 
         if (result.equals(expectedOutput)) {
             assertEquals(expectedOutput, result);
             System.out.println("Detailed report successfully compiled");
+
         } else {
             System.out.println("Error! Report not compiled correctly");
         }

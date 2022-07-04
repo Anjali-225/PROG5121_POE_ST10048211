@@ -5,8 +5,6 @@
  */
 package st10048211_poe_task; // TaskTest
 
-import java.io.InputStream;
-import st10048211_poe_task.Task;
 import org.junit.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
