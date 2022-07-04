@@ -260,17 +260,17 @@ public class TaskAndReport_P3 {
                 option2Selection = Option2Prompt();
             } else if (option2Selection == 4) {
                 String task = JOptionPane.showInputDialog(null, "Enter Task Name: ");
-                JOptionPane.showMessageDialog(null, searchByTaskName(task,ArrTaskName, ArrTaskDescription, ArrDeveloperDetails, ArrTaskID, ArrTaskStatus, ArrTaskDuration),
+                JOptionPane.showMessageDialog(null, searchByTaskName(task, ArrTaskName, ArrTaskDescription, ArrDeveloperDetails, ArrTaskID, ArrTaskStatus, ArrTaskDuration),
                         "Search Result Task", JOptionPane.INFORMATION_MESSAGE);
                 option2Selection = Option2Prompt();
             } else if (option2Selection == 5) {
                 String developerDetails = JOptionPane.showInputDialog(null, "Enter the developers first name and last name: ");
-                JOptionPane.showMessageDialog(null, searchDevelopersTasks(developerDetails,ArrTaskName, ArrTaskDescription, ArrDeveloperDetails, ArrTaskID, ArrTaskStatus, ArrTaskDuration), 
+                JOptionPane.showMessageDialog(null, searchDevelopersTasks(developerDetails, ArrTaskName, ArrTaskDescription, ArrDeveloperDetails, ArrTaskID, ArrTaskStatus, ArrTaskDuration),
                         "Search Result Developer", JOptionPane.INFORMATION_MESSAGE);
                 option2Selection = Option2Prompt();
             } else if (option2Selection == 6) {
                 String taskToRemove = JOptionPane.showInputDialog(null, "Enter Name of Task, to delete");
-                JOptionPane.showMessageDialog(null, deleteTask(taskToRemove,ArrTaskName, ArrTaskDescription, ArrDeveloperDetails, ArrTaskID, ArrTaskStatus, ArrTaskDuration),
+                JOptionPane.showMessageDialog(null, deleteTask(taskToRemove, ArrTaskName, ArrTaskDescription, ArrDeveloperDetails, ArrTaskID, ArrTaskStatus, ArrTaskDuration),
                         "Delete", JOptionPane.INFORMATION_MESSAGE);
                 option2Selection = Option2Prompt();
             } else if ((option2Selection != 1) || (option2Selection != 2) || (option2Selection != 3)
@@ -424,7 +424,8 @@ public class TaskAndReport_P3 {
         String NotFound = "Developer Not Found!";
         // If the array is empty or the index is not in array range show and message box stating there is no available tasks
         if (pArrDeveloperDetails == null || pArrDeveloperDetails.length == 0) {
-            JOptionPane.showMessageDialog(null, "No Tasks! Array is empty!!");
+//            JOptionPane.showMessageDialog(null, "No Tasks! Array is empty!!");
+            outputString = "No Tasks! Array is empty!!";
         } else { // else it will search the arrays and display the relevant information if found
             int foundIndex = 0;
             boolean found = false;
